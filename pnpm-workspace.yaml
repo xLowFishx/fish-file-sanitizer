@@ -1,0 +1,12 @@
+# Java is intentionally not part of the pnpm workspace; Gradle owns apps/api-java.
+# The TypeScript workspace contains only the Angular app, NestJS app, and shared packages.
+packages:
+  - "apps/web"
+  - "apps/api-nest"
+  - "packages/*"
+allowBuilds:
+  '@nestjs/core': true
+  '@parcel/watcher': true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true

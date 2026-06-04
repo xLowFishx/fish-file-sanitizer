@@ -1,0 +1,30 @@
+// Spring Boot 3.5.x is used because this scaffold explicitly targets Spring Boot 3 with Java 17.
+// The Java backend mirrors the NestJS HTTP contract but is intentionally not part of pnpm.
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.14'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+description = 'Mock Java backend for the metadata sanitizer scaffold'
+
+java {
+    // Java 17 is the baseline requested for the Spring Boot service and matches the Docker image.
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(17)
+    }
+}
+
+dependencies {
+    // Spring Web provides embedded Tomcat, REST controllers, JSON serialization, and MultipartFile support.
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

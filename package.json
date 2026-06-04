@@ -1,0 +1,16 @@
+{
+  "name": "metadata-sanitizer",
+  "private": true,
+  "scripts": {
+    "dev:web": "pnpm --filter web start",
+    "dev:nest": "pnpm --filter api-nest start:dev",
+    "dev:java": "cd apps/api-java && ./gradlew bootRun",
+    "dev": "concurrently \"pnpm dev:web\" \"pnpm dev:nest\"",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "packageManager": "pnpm@11.1.3"
+}

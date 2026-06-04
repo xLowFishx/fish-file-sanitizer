@@ -1,0 +1,19 @@
+// Gradle names this standalone Java build separately from the pnpm monorepo.
+// The root package scripts simply cd into this folder and delegate Java work to Gradle.
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+        mavenCentral()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // Spring Boot dependencies are resolved from Maven Central here.
+        // Keeping repositories in settings avoids each Gradle subproject redefining dependency sources.
+        mavenCentral()
+    }
+}
+
+rootProject.name = 'metadata-sanitizer-api-java'

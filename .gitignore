@@ -1,0 +1,21 @@
+# JavaScript / TypeScript dependencies and build output
+node_modules/
+.pnpm-store/
+dist/
+.angular/
+coverage/
+
+# Java / Gradle build output
+.gradle/
+build/
+apps/api-java/.gradle/
+apps/api-java/build/
+
+# Local environment files
+.env
+.env.local
+
+# OS and editor noise
+.DS_Store
+.idea/
+.vscode/

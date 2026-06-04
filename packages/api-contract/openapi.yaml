@@ -1,0 +1,122 @@
+# Shared backend contract for both NestJS and Spring Boot implementations.
+# The mock services must keep these paths and response shapes aligned so the
+# Angular UI can switch backends without changing request code.
+openapi: 3.1.0
+info:
+  title: Metadata Sanitizer API
+  version: 0.0.0
+  description: Scaffold-only API contract. Responses are mock data; real sanitization is intentionally out of scope.
+servers:
+  - url: http://localhost:3000
+    description: NestJS development backend
+  - url: http://localhost:8080
+    description: Java Spring Boot development backend
+paths:
+  /health:
+    get:
+      summary: Report backend health
+      responses:
+        "200":
+          description: Backend is available
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+  /files/analyze:
+    post:
+      summary: Return mock metadata for an uploaded file
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Mock metadata response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AnalyzeFileResponse"
+  /files/sanitize:
+    post:
+      summary: Return a mock sanitization result for an uploaded file
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        "200":
+          description: Mock sanitization response
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SanitizeFileResponse"
+components:
+  schemas:
+    BackendProvider:
+      type: string
+      enum: [nest, java]
+    HealthResponse:
+      type: object
+      required: [status, backend]
+      properties:
+        status:
+          type: string
+          const: ok
+        backend:
+          $ref: "#/components/schemas/BackendProvider"
+    MetadataItem:
+      type: object
+      required: [key, value, removable]
+      properties:
+        key:
+          type: string
+        value:
+          type: string
+        removable:
+          type: boolean
+    AnalyzeFileResponse:
+      type: object
+      required: [filename, backend, metadata]
+      properties:
+        filename:
+          type: string
+        backend:
+          $ref: "#/components/schemas/BackendProvider"
+        metadata:
+          type: array
+          items:
+            $ref: "#/components/schemas/MetadataItem"
+    SanitizeFileResponse:
+      type: object
+      required: [filename, backend, sanitized, removed, notRemoved]
+      properties:
+        filename:
+          type: string
+        backend:
+          $ref: "#/components/schemas/BackendProvider"
+        sanitized:
+          type: boolean
+        removed:
+          type: array
+          items:
+            type: string
+        notRemoved:
+          type: array
+          items:
+            type: string

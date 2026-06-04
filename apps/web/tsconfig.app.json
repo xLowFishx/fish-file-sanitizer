@@ -1,0 +1,14 @@
+{
+  // Application-only TypeScript settings. Tests get their own file so browser app output stays lean.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "./out-tsc/app",
+    "types": []
+  },
+  "files": [
+    "src/main.ts"
+  ],
+  "include": [
+    "src/**/*.d.ts"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  // Nest compiles to CommonJS because this scaffold targets the standard Nest CLI runtime.
+  // The API stays independent from Angular, connected only by HTTP and the OpenAPI contract.
+  "compilerOptions": {
+    "module": "commonjs",
+    "declaration": true,
+    "removeComments": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "allowSyntheticDefaultImports": true,
+    "target": "ES2023",
+    "sourceMap": true,
+    "outDir": "./dist",
+    "baseUrl": "./",
+    "incremental": true,
+    "skipLibCheck": true,
+    "strict": true,
+    "strictPropertyInitialization": false,
+    "esModuleInterop": true
+  }
+}

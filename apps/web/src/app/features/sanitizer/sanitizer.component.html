@@ -1,0 +1,42 @@
+<main class="sanitizer-shell">
+  <section class="workspace">
+    <header class="header">
+      <h1>Metadata Sanitizer</h1>
+    </header>
+
+    <div class="controls">
+      <fieldset class="backend-selector">
+        <legend>Backend</legend>
+        <mat-radio-group [value]="backend()" (change)="onBackendChange($event.value)">
+          <mat-radio-button value="nest">NestJS</mat-radio-button>
+          <mat-radio-button value="java">Java Spring Boot</mat-radio-button>
+        </mat-radio-group>
+      </fieldset>
+
+      <label class="file-picker">
+        <span>File</span>
+        <input type="file" (change)="onFileSelected($event)" />
+      </label>
+
+      <div class="actions">
+        <button mat-flat-button type="button" [disabled]="isLoading()" (click)="analyze()">Analyze</button>
+        <button mat-stroked-button type="button" [disabled]="isLoading()" (click)="sanitize()">Sanitize</button>
+      </div>
+    </div>
+
+    @if (isLoading()) {
+      <div class="loading" aria-live="polite">
+        <mat-spinner diameter="28" />
+      </div>
+    }
+
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <section class="response-panel" aria-live="polite">
+      <h2>Response</h2>
+      <pre>{{ response() ? (response() | json) : '{}' }}</pre>
+    </section>
+  </section>
+</main>

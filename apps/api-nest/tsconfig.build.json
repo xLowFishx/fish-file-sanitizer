@@ -1,0 +1,10 @@
+{
+  // Build-only overrides keep generated output and tests out of the production bundle.
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "**/*spec.ts"
+  ]
+}

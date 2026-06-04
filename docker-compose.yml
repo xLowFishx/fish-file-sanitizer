@@ -1,0 +1,52 @@
+# Development compose file that runs the three architecture pieces together.
+# The Angular UI calls the host-published backend ports, so the same selector URLs
+# work whether the backends are started locally or through Docker Compose.
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "4200:4200"
+    volumes:
+      # Mount source for development feedback while keeping container dependencies isolated.
+      - .:/workspace
+      - web_node_modules:/workspace/node_modules
+      - web_app_node_modules:/workspace/apps/web/node_modules
+    command: pnpm --filter web start --host 0.0.0.0
+    depends_on:
+      - api-nest
+      - api-java
+
+  api-nest:
+    build:
+      context: .
+      dockerfile: apps/api-nest/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      # Nest runs in watch mode for this scaffold; the named volumes avoid
+      # replacing installed dependencies with an empty host node_modules folder.
+      - .:/workspace
+      - nest_node_modules:/workspace/node_modules
+      - nest_app_node_modules:/workspace/apps/api-nest/node_modules
+    command: pnpm --filter api-nest start:dev
+
+  api-java:
+    build:
+      context: .
+      dockerfile: apps/api-java/Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      # Gradle caches live in a named volume so dependency downloads survive restarts.
+      - ./apps/api-java:/workspace/apps/api-java
+      - java_gradle_cache:/home/gradle/.gradle
+    command: ./gradlew bootRun
+
+volumes:
+  web_node_modules:
+  web_app_node_modules:
+  nest_node_modules:
+  nest_app_node_modules:
+  java_gradle_cache:
